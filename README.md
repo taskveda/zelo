@@ -3,7 +3,7 @@
 </p>
 
 # Zelo
-**Social smarter, not harder.**
+**AUTOMATE IT WITH ZELO.**
 
 <p align="center">
   <a href="https://github.com/taskveda/zelo/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/taskveda/zelo?style=flat&color=B8DC52&labelColor=111111&logo=github"></a>

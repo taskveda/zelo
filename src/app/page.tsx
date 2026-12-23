@@ -62,9 +62,9 @@ export default function Home() {
                 <span className="w-2 h-2 rounded-full bg-[#B8DC52]" /> #1 comment-to-DM automation
               </p>
               <h1 className="fade-up-d1 text-[clamp(3rem,7vw,5.6rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
-                Social smarter,
+                Automate it
                 <br />
-                <span className="text-[#B8DC52]">not harder.</span>
+                <span className="text-[#B8DC52]">with Zelo.</span>
               </h1>
               <p className="fade-up-d2 mt-7 text-xl text-[#555] leading-relaxed max-w-xl">
                 Sell more, engage better, and grow your audience with powerful automations for Instagram. Auto-reply to comments, send links, and follow up — 24/7.
