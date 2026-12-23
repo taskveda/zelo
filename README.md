@@ -1,9 +1,9 @@
 <p align="center">
-  <img alt="Zelo" src="./public/zelo-logo.png" width="160">
+  <img alt="Zelo" src="./public/banner.png" width="900">
 </p>
 
-<h1 align="center">Zelo</h1>
-<p align="center"><strong>Social smarter, not harder.</strong></p>
+# Zelo
+**Social smarter, not harder.**
 
 <p align="center">
   <a href="https://github.com/taskveda/zelo/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/taskveda/zelo?style=flat&color=B8DC52&labelColor=111111&logo=github"></a>
