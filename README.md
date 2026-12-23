@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img alt="Zelo" src="./public/zelo-logo.png" width="160">
+</p>
+
+<h1 align="center">Zelo</h1>
+<p align="center"><strong>Social smarter, not harder.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/taskveda/zelo/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/taskveda/zelo?style=flat&color=B8DC52&labelColor=111111&logo=github"></a>
+  <a href="https://github.com/taskveda/zelo/actions"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-B8DC52?labelColor=111111&logo=githubactions&logoColor=white"></a>
+  <a href="#getting-started"><img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-B8DC52?labelColor=111111&logo=next.js&logoColor=white"></a>
+  <a href="#getting-started"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-ready-B8DC52?labelColor=111111&logo=typescript&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-B8DC52?labelColor=111111"></a>
+</p>
+
+<p align="center">
+Turn Instagram comments into DMs & sales.<br/>
+Auto-reply to comments, send links, and follow up — 24/7.
+</p>
+
+---
+
+Zelo helps creators and brands sell more, engage better, and grow their audience with powerful automations for Instagram.
+
+## Why Zelo
+
+- **Comment → DM automation** — when someone comments a keyword, Zelo sends the link automatically.
+- **Always on** — follow up 24/7, even when you’re offline.
+- **Built for conversion** — turn engagement into clicks, leads, and sales.
+- **Fast setup** — get started in minutes with a simple flow.
+
+## Features
+
+- Auto-reply to Instagram comments
+- Send links/DMs automatically
+- Hands-free follow-ups
+- Landing page + app flow (Next.js)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/taskveda/zelo.git
+cd zelo
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Next.js](https://nextjs.org)
+- React + TypeScript
+- Tailwind CSS
 
-## Learn More
+## Star History
 
-To learn more about Next.js, take a look at the following resources:
+If Zelo helped you, a ⭐ helps more creators find it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+<a href="https://star-history.com/#taskveda/zelo&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=taskveda/zelo&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=taskveda/zelo&type=Date">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=taskveda/zelo&type=Date" width="600">
+  </picture>
+</a>
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE) © Zelo contributors.
