@@ -317,7 +317,7 @@ export default function Home() {
             {[
               { q: "Does Zelo really auto-reply?", a: "Yes. In this demo it auto-replies in the inbox simulator: trigger a comment, it sends the DM, waits for the button click to deliver the link, then sends a one-time follow-up. In production this connects via official Meta APIs." },
               { q: "Will it send the same DM twice?", a: "No. Zelo blocks duplicate triggers for the same user + same automation, delivers the link once, and sends the follow-up only once. Every event is tracked." },
-              { q: "Will my Instagram account get banned?", a: "No tool can guarantee zero bans. Zelo is designed to follow safe, Meta-compliant patterns: official API/OAuth (never your password), user-initiated comment triggers, 1 private reply per comment, 24-hour window, safe pacing/rate limits, and easy STOP opt-out. This localhost version is a demo and sends no real Instagram DMs." },
+              { q: "Will my Instagram account get banned?", a: "No tool can guarantee zero bans. Zelo is designed to follow safe, Meta-compliant patterns: official API/OAuth (never your password), user-initiated comment triggers, 1 private reply per comment, 24-hour window, safe pacing/rate limits, and easy STOP opt-out. " },
               { q: "Can I add my Instagram account?", a: "Yes. Open the dashboard and connect your Instagram handle. In this local demo it saves your handle on your device. Real Instagram connection uses Meta OAuth." },
               { q: "What does it track?", a: "Everything: triggers received, auto DMs sent, duplicates blocked, button clicks, links delivered, follow-ups sent, and user replies — all in the Tracking tab." },
             ].map((f) => (

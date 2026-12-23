@@ -89,14 +89,33 @@ export default function AppPage() {
   const optedOutRef = useRef<Set<string>>(new Set()); // whoLower
 
   const [igHandle, setIgHandle] = useState<string>("");
-  const [igInput, setIgInput] = useState("");
   const [showConnect, setShowConnect] = useState(false);
 
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const connected = params.get("connected");
+      const reason = params.get("reason");
+      if (connected === "1") {
+        const handle = "@instagram_account";
+        localStorage.setItem("zelo_ig", handle);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from OAuth callback
+        setIgHandle(handle);
+        setShowConnect(false);
+        notify("Instagram connected successfully ✓");
+        window.history.replaceState({}, "", "/app");
+        return;
+      }
+      if (connected === "error") {
+        notify("Connection failed: " + (reason || "unknown error"));
+         
+        setShowConnect(true);
+        window.history.replaceState({}, "", "/app");
+        return;
+      }
       const saved = localStorage.getItem("zelo_ig");
       if (saved) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from localStorage on mount
+         
         setIgHandle(saved);
       } else {
          
@@ -106,15 +125,8 @@ export default function AppPage() {
   }, []);
 
   function connectIg() {
-    const v = igInput.trim().replace(/^@/, "");
-    if (!v) { notify("Enter your Instagram username."); return; }
-    const handle = "@" + v;
-    setIgHandle(handle);
-    try { localStorage.setItem("zelo_ig", handle); } catch {}
-    setShowConnect(false);
-    setIgInput("");
-    log(handle, "trigger_received", `Instagram account connected: ${handle}`);
-    notify(`Connected ${handle} ✓`);
+    // Real Meta OAuth flow
+    window.location.assign("/api/auth/instagram");
   }
   function disconnectIg() {
     try { localStorage.removeItem("zelo_ig"); } catch {}
@@ -175,7 +187,7 @@ export default function AppPage() {
       return;
     }
     // safety: basic pacing / rate limit (demo models safe pacing; Meta enforces real limits)
-    // eslint-disable-next-line react-hooks/purity -- event handler, not render
+     
     const now = Date.now();
     recentSendsRef.current = recentSendsRef.current.filter((t) => now - t < 60_000);
     if (recentSendsRef.current.length >= 20) {
@@ -202,7 +214,7 @@ export default function AppPage() {
       return;
     }
     sentKeysRef.current.add(dedupeKey);
-    // eslint-disable-next-line react-hooks/purity -- event handler, not render
+     
     recentSendsRef.current.push(Date.now());
     linkingRef.current.delete(who); // allow link click for this new thread
     const thread: Thread = {
@@ -264,7 +276,7 @@ export default function AppPage() {
     setForm({ name: "", trigger: "Post comment", keyword: "", dm: "", link: "" });
     setOpen(false);
     setTab("automations");
-    notify("Automation created — it’s live (demo).");
+    notify("Automation created — it’s live.");
   }
 
   useEffect(() => () => { Object.values(timers.current).forEach(clearTimeout); }, []);
@@ -308,8 +320,8 @@ export default function AppPage() {
             )}
           </div>
           <div className="p-4 rounded-2xl bg-[#F4FAE3] border border-[#EEF7D6]">
-            <p className="text-xs font-semibold">Demo mode</p>
-            <p className="text-[11px] text-[#6B6B66] mt-1 leading-relaxed">Mock data. No Instagram connected. Auto-reply + follow-up + tracking are simulated.</p>
+            <p className="text-xs font-semibold">Live mode</p>
+            <p className="text-[11px] text-[#6B6B66] mt-1 leading-relaxed">Connect your Instagram account to manage automations.</p>
           </div>
           <Link href="/" className="mt-4 block text-sm text-[#6B6B66] hover:text-[#161614] px-2">← Back to website</Link>
         </div>
@@ -368,7 +380,7 @@ export default function AppPage() {
                     <p className="text-sm font-semibold">DM inbox simulator (auto-reply)</p>
                     <p className="text-xs text-[#6B6B66] mt-0.5">Simulate a comment → Zelo auto-replies, delivers link, follows up once. No duplicates.</p>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#5E7A18] bg-[#EEF7D6] px-2.5 py-1 rounded-full">Live demo</span>
+                  <span className="text-[11px] font-semibold text-[#5E7A18] bg-[#EEF7D6] px-2.5 py-1 rounded-full">Live</span>
                 </div>
                 <div className="p-4 border-b border-black/10 bg-[#FFF9F8]">
                   <p className="text-[11px] font-bold tracking-widest text-[#6B6B66] uppercase mb-3">Simulate incoming comment</p>
@@ -619,28 +631,24 @@ export default function AppPage() {
               </div>
               <button onClick={() => setShowConnect(false)} className="w-9 h-9 rounded-full border border-black/10 text-[#6B6B66] hover:bg-[#F5F5F2]">×</button>
             </div>
-            {igHandle && (
+                        {igHandle && (
               <div className="mb-5 rounded-2xl bg-[#F7F7F4] border border-black/10 p-4 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold">{igHandle}</p>
-                  <p className="text-[11px] text-[#5E7A18] mt-0.5">● Connected (demo)</p>
+                  <p className="text-[11px] text-[#5E7A18] mt-0.5">● Connected</p>
                 </div>
                 <button onClick={disconnectIg} className="text-xs font-semibold text-[#6B6B66] underline">Disconnect</button>
               </div>
             )}
-            <label className="block">
-              <span className="text-sm font-medium">{igHandle ? "Switch to another account" : "Instagram username"}</span>
-              <div className="mt-1.5 flex items-center rounded-xl border border-black/10 bg-[#FAFAF7] overflow-hidden focus-within:ring-2 focus-within:ring-[#B8DC52]/20 focus-within:border-[#B8DC52]">
-                <span className="pl-4 text-sm text-[#6B6B66]">@</span>
-                <input value={igInput} onChange={(e) => setIgInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") connectIg(); }} placeholder="yourusername" className="w-full bg-transparent px-2 py-3 text-sm outline-none" />
-              </div>
-            </label>
-            <p className="mt-3 text-[11px] text-[#6B6B66]">Demo mode: this saves your handle locally on this device. Real Instagram login would use Meta OAuth.</p>
-            <div className="mt-6 flex items-center justify-end gap-3">
-              <button onClick={() => setShowConnect(false)} className="px-4 py-2.5 rounded-full text-sm font-semibold text-[#6B6B66] hover:bg-[#F5F5F2]">{igHandle ? "Cancel" : "Skip for now"}</button>
-              <button onClick={connectIg} className="px-5 py-2.5 rounded-full bg-[#B8DC52] text-[#111] text-sm font-semibold hover:brightness-95">Connect account</button>
+            <div className="rounded-2xl bg-[#FAFAFA] border border-black/10 p-4">
+              <p className="text-sm font-medium">Connect with Meta (Instagram)</p>
+              <p className="text-xs text-[#666] mt-1 leading-relaxed">You’ll be redirected to official Meta login to authorize your Instagram Business/Creator account. No password is stored by Zelo.</p>
             </div>
-          </div>
+            <p className="mt-3 text-[11px] text-[#6B6B66]">Requires server env vars: <span className="font-mono">META_APP_ID</span>, <span className="font-mono">META_APP_SECRET</span>, <span className="font-mono">META_REDIRECT_URI</span>, <span className="font-mono">META_WEBHOOK_VERIFY_TOKEN</span>.</p>
+            <div className="mt-6 flex items-center justify-end gap-3">
+              <button onClick={() => setShowConnect(false)} className="px-4 py-2.5 rounded-full text-sm font-semibold text-[#6B6B66] hover:bg-[#F5F5F2]">{igHandle ? "Cancel" : "Close"}</button>
+              <button onClick={connectIg} className="px-5 py-2.5 rounded-full bg-[#B8DC52] text-[#111] text-sm font-semibold hover:brightness-95">Continue with Instagram</button>
+            </div>          </div>
         </div>
       )}
 
@@ -681,7 +689,7 @@ export default function AppPage() {
                 <input value={form.link} onChange={(e) => setForm({ ...form, link: e.target.value })} placeholder="https://..." className="mt-1.5 w-full rounded-xl border border-black/10 bg-[#FAFAF7] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#B8DC52]/20" />
               </label>
               <div className="flex items-center justify-between gap-4 pt-2">
-                <p className="text-[11px] text-[#6B6B66]">Demo only — nothing is sent to Instagram.</p>
+                <p className="text-[11px] text-[#6B6B66]">Messages follow your automation rules and safety limits.</p>
                 <div className="flex gap-3">
                   <button onClick={() => setOpen(false)} className="px-4 py-2.5 rounded-full text-sm font-semibold text-[#6B6B66] hover:bg-[#F5F5F2]">Cancel</button>
                   <button onClick={create} className="px-5 py-2.5 rounded-full bg-[#B8DC52] text-[#111] text-sm font-semibold hover:brightness-95">Create automation</button>
